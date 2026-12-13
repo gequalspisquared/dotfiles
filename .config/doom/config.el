@@ -34,8 +34,10 @@
 ;; `load-theme' function. This is the default:
 ;;(setq doom-theme 'doom-one)
 (setq doom-theme 'catppuccin)
+(load-theme 'catppuccin t t) ;; Needed to run catppuccin-* commands
 (setq catppuccin-flavor 'macchiato)
 (catppuccin-reload)
+;;(catppuccin-reload)
 ;; Specify both a dark and light theme, like so and Doom will choose which one
 ;; to load based on your system light/dark setting:
 ;;
@@ -83,3 +85,18 @@
 ;;
 ;; You can also try 'gd' (or 'C-c c d') to jump to their definition and see how
 ;; they are implemented.
+
+(setq scroll-margin 12)
+
+;; Configure Odin
+(use-package! odin-ts-mode
+  :mode "\\.odin\\'")
+
+(after! treesit
+  (add-to-list 'treesit-language-source-alist
+               '(odin "https://github.com/tree-sitter-grammars/tree-sitter-odin")))
+
+(add-hook 'odin-ts-mode-hook #'lsp-deferred)
+;;(add-hook 'odin-ts-mode-hook #'eglot-ensured)
+
+(setq lsp-odin-ols-binary-path "/opt/homebrew/opt/ols/bin/ols")
