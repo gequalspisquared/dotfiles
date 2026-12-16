@@ -28,6 +28,8 @@
 ;; up, `M-x eval-region' to execute elisp code, and 'M-x doom/reload-font' to
 ;; refresh your font settings. If Emacs still can't find your font, it likely
 ;; wasn't installed correctly. Font issues are rarely Doom issues!
+;;(setq doom-font (font-spec :family "IosevkaTerm Nerd Font Mono" :size 32))
+(setq doom-font (font-spec :family "JetBrainsMono Nerd Font Mono" :size 32))
 
 ;; There are two ways to load a theme. Both assume the theme is installed and
 ;; available. You can either set `doom-theme' or manually load a theme with the
@@ -37,7 +39,7 @@
 (load-theme 'catppuccin t t) ;; Needed to run catppuccin-* commands
 (setq catppuccin-flavor 'macchiato)
 (catppuccin-reload)
-;;(catppuccin-reload)
+
 ;; Specify both a dark and light theme, like so and Doom will choose which one
 ;; to load based on your system light/dark setting:
 ;;
@@ -49,6 +51,7 @@
 ;; This determines the style of line numbers in effect. If set to `nil', line
 ;; numbers are disabled. For relative line numbers, set this to `relative'.
 (setq display-line-numbers-type t)
+(setq display-line-numbers-type "relative")
 
 ;; If you use `org' and don't want your org files in the default location below,
 ;; change `org-directory'. It must be set before org loads!
@@ -88,15 +91,3 @@
 
 (setq scroll-margin 12)
 
-;; Configure Odin
-(use-package! odin-ts-mode
-  :mode "\\.odin\\'")
-
-(after! treesit
-  (add-to-list 'treesit-language-source-alist
-               '(odin "https://github.com/tree-sitter-grammars/tree-sitter-odin")))
-
-(add-hook 'odin-ts-mode-hook #'lsp-deferred)
-;;(add-hook 'odin-ts-mode-hook #'eglot-ensured)
-
-(setq lsp-odin-ols-binary-path "/opt/homebrew/opt/ols/bin/ols")

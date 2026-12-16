@@ -56,5 +56,5 @@
 (package! catppuccin-theme)
 
 ;; Odin Support
-(package! odin-ts-mode
-  :recipe (:host github :repo "Sampie159/odin-ts-mode"))
+;; (package! odin-ts-mode
+;;   :recipe (:host github :repo "Sampie159/odin-ts-mode"))
