@@ -204,3 +204,6 @@
 ;; If you're a dark-mode user who suffers from the "flash of white Emacs" when
 ;; you first open Emacs, uncomment this (and adjust the color as you like).
 ;; (add-to-list 'initial-frame-alist '(background-color . "#000000"))
+
+;; Start emacs maximized
+(add-to-list 'default-frame-alist '(fullscreen . maximized))
